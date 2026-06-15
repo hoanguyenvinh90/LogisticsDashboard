@@ -120,6 +120,18 @@ LogisticsDashboard/
         │   ├── useAiQuery.ts
         │   └── useForecast.ts
         └── App.tsx
+└── tests/
+    └── LogisticsDashboard.Application.Tests/
+        ├── LogisticsDashboard.Application.Tests.csproj
+        ├── Helpers/
+        │   ├── TestDbContext.cs
+        │   └── DbContextFactory.cs
+        ├── Analytics/
+        │   ├── GetKpiSummaryQueryHandlerTests.cs
+        │   ├── GetChartDataQueryHandlerTests.cs
+        │   └── GetForecastQueryHandlerTests.cs
+        └── AI/
+            └── AnalyticsToolExecutorTests.cs
 ```
 
 ---
@@ -1635,3 +1647,20 @@ healthcheckTimeout = 30
 - `AnalyticsToolExecutor.QueryAsync` and `ForecastAsync` are called from `LogisticsPlugin` with typed SK-deserialized parameters — no manual JSON dictionary parsing.
 - `GetForecastQueryHandler` is instantiated directly in `AnalyticsToolExecutor.ForecastAsync` — no circular MediatR dispatch.
 - Status filter values passed to `QueryAsync` must match lowercase DB values (`delivered`, `delayed`, `in_transit`).
+
+---
+
+### Task 13: Application Layer Unit Tests — COMPLETED
+
+**Files created:**
+- `tests/LogisticsDashboard.Application.Tests/LogisticsDashboard.Application.Tests.csproj`
+- `tests/LogisticsDashboard.Application.Tests/Helpers/TestDbContext.cs`
+- `tests/LogisticsDashboard.Application.Tests/Helpers/DbContextFactory.cs`
+- `tests/LogisticsDashboard.Application.Tests/Analytics/GetKpiSummaryQueryHandlerTests.cs` (7 tests)
+- `tests/LogisticsDashboard.Application.Tests/Analytics/GetChartDataQueryHandlerTests.cs` (7 tests)
+- `tests/LogisticsDashboard.Application.Tests/Analytics/GetForecastQueryHandlerTests.cs` (6 tests)
+- `tests/LogisticsDashboard.Application.Tests/AI/AnalyticsToolExecutorTests.cs` (8 tests)
+
+**Stack:** xUnit 2.9.3 · FluentAssertions 6.12.0 · EF Core InMemory 9.0.5
+
+**Scope:** Application layer only. `OpenAIOrchestrator` and `LogisticsPlugin` excluded (require live Azure OpenAI).

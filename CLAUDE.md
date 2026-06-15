@@ -8,7 +8,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 dotnet build                                          # build all projects
 dotnet run --project src/LogisticsDashboard.API      # run the API (http://localhost:5000)
-dotnet test                                           # run tests (no test project exists yet)
+dotnet test tests/LogisticsDashboard.Application.Tests                                               # run all 28 unit tests
+dotnet test tests/LogisticsDashboard.Application.Tests --filter "ClassName=GetForecastQueryHandlerTests"   # single class
+dotnet test tests/LogisticsDashboard.Application.Tests --filter "FullyQualifiedName~LinearTrend"           # single test
 ```
 
 ### Frontend (React + TypeScript)
@@ -92,6 +94,14 @@ All query handlers call `_db.LogisticsOrders.ToListAsync()` and then filter/aggr
 **Chart types** accepted by `GET /api/charts/{type}` and by the AI's `chart_suggestion`:
 `revenue_by_region`, `orders_by_carrier`, `revenue_by_month`, `status_breakdown`, `revenue_by_category`.
 Note: `orders_by_carrier` returns **order count** (not revenue) — relevant when the AI suggests it in response to a revenue-by-carrier question.
+
+### Test Project
+
+`tests/LogisticsDashboard.Application.Tests` covers all Application-layer query handlers and `AnalyticsToolExecutor` (28 tests total).
+
+- **Test double:** `TestDbContext` (defined in the test project) implements `ILogisticsDbContext` using the EF Core InMemory provider — no mocking library, no Infrastructure dependency.
+- **Isolation:** `DbContextFactory.Create(orders)` seeds a fresh in-memory store per test (`Guid.NewGuid()` database name).
+- `OpenAIOrchestrator` and `LogisticsPlugin` are not tested here (require live Azure OpenAI).
 
 ### Frontend Conventions
 

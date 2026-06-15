@@ -55,6 +55,14 @@ npm run dev
 
 Opens at `http://localhost:5173`. Set `VITE_API_URL=https://localhost:7157` in `frontend/.env`.
 
+### 5. Run the tests
+
+```bash
+dotnet test tests/LogisticsDashboard.Application.Tests
+```
+
+Tests use EF Core InMemory — no database or Azure OpenAI credentials required. Covers all Application-layer aggregation logic (KPI, charts, forecast) and the `AnalyticsToolExecutor` JSON output (28 tests).
+
 ---
 
 ## Environment Variables
@@ -202,7 +210,6 @@ After answering, the model may append a `{"chart_suggestion": "<type>"}` JSON ta
 - **Inventory recommendations.** Extend the `forecast` tool to return a recommended buffer stock quantity based on the projected demand plus a configurable safety margin.
 - **Query history.** Persist AI questions and answers per session so users can scroll back through prior results.
 - **Caching.** Cache KPI, chart, and forecast responses (short TTL) to avoid repeated full-table scans.
-- **Tests.** Application-layer handlers (`GetKpiSummaryQueryHandler`, `GetForecastQueryHandler`) are fully testable without infrastructure; an xUnit project with an in-memory EF provider would validate aggregation logic.
 - **Auth0 integration.** The infrastructure DI is structured to support `RequireAuthorization()` on endpoint groups; adding Auth0 would require wiring `AddAuthentication().AddJwtBearer(...)` and providing test credentials.
 - **Streaming AI responses.** Replace `GetChatMessageContentAsync` with a streaming variant so long answers appear progressively in the UI.
 - **Seasonal forecasting.** Replace linear regression with an exponential smoothing or Holt-Winters model to capture seasonality in the order data.

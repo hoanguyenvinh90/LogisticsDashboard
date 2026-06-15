@@ -9,4 +9,7 @@
     <Project Path="src/LogisticsDashboard.Domain/LogisticsDashboard.Domain.csproj" />
     <Project Path="src/LogisticsDashboard.Infrastructure/LogisticsDashboard.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LogisticsDashboard.Application.Tests/LogisticsDashboard.Application.Tests.csproj" />
+  </Folder>
 </Solution>

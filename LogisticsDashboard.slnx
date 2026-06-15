@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/LogisticsDashboard.API/LogisticsDashboard.API.csproj" />
+    <Project Path="src/LogisticsDashboard.Application/LogisticsDashboard.Application.csproj" />
+    <Project Path="src/LogisticsDashboard.Domain/LogisticsDashboard.Domain.csproj" />
+    <Project Path="src/LogisticsDashboard.Infrastructure/LogisticsDashboard.Infrastructure.csproj" />
+  </Folder>
+</Solution>

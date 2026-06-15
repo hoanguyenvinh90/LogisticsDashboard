@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS logistics_orders (
+    id                  SERIAL PRIMARY KEY,
+    client_id           VARCHAR(50)     NOT NULL,
+    order_id            VARCHAR(50)     NOT NULL UNIQUE,
+    order_date          DATE            NOT NULL,
+    delivery_date       DATE,
+    carrier             VARCHAR(100),
+    origin_city         VARCHAR(100),
+    destination_city    VARCHAR(100),
+    status              VARCHAR(50),
+    sku                 VARCHAR(100),
+    product_category    VARCHAR(100),
+    quantity            INT,
+    unit_price_usd      NUMERIC(10,2),
+    order_value_usd     NUMERIC(10,2),
+    is_promo            BOOLEAN,
+    promo_discount_pct  NUMERIC(5,2),
+    region              VARCHAR(100),
+    warehouse           VARCHAR(100)
+);

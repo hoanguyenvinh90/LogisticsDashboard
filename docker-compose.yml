@@ -19,7 +19,7 @@ services:
     image: flyway/flyway:10-alpine
     command: migrate
     environment:
-      FLYWAY_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-logistics_db}
+      FLYWAY_URL: jdbc:postgresql://postgres:5433/${POSTGRES_DB:-logistics_db}
       FLYWAY_USER: ${POSTGRES_USER:-logistics}
       FLYWAY_PASSWORD: ${POSTGRES_PASSWORD:-logistics123}
       FLYWAY_LOCATIONS: filesystem:/flyway/sql
